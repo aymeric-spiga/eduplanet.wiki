@@ -1,1 +1,1 @@
-Welcome to the eduplanet wiki!
+[Marche à suivre](wiki/Installation)

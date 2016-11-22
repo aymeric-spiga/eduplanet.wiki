@@ -9,42 +9,64 @@ http://conda.pydata.org/miniconda.html
 
 Planetoplot est un outil python qui permet de faire des figures à partir d'un fichier netcdf en une seule ligne de commande bash. 
 Voir toutes les options disponibles :
+
 pp.py -h 
+
 Voir ce que contient le fichier netcdf (variables, longitudes, altitudes, temps...): 
+
 pp.py resultat
 
 Typiquement :
+
 pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [latitude] -z [altitude]
 
 => Si on veut afficher une carte, alors on ne spécifie ni x, ni y : pp.py -v … -t … -z 
+
 => Si on veut afficher l'évolution d'une variable au cours du temps : pp.py -v … -x … -y … -z …
+
 => Si la variable est un champs 2D (de surface), pas besoin d'utiliser l'option -z
 
 variables : 
+
 ALB : albedo
+
 ps : pression de surface
+
 ISR : flux incident à la surface
+
 ASR : flux absorbé par la surface
+
 OLR : flux re-émis (IR) par la surface
+
 tsurf : temparature à la surface
+
 temp : temperature atmospherique (3D)
 
 Exemples :
+
 pp.py resultat.nc -v ISR -t 100        (carte du flux incident au jour 100)
+
 pp.py resultat.nc -v temp -z 1e5 -t 100   (carte de la temperature atmosphérique à 1 bar au jour 100)
+
 pp.py resultat.nc -v temp -x 0 -t 100     (Coupe des températures atmosphériques à la longitude 0 au jour 100. Graphe altitudes vs latitudes)
 
 Si on tourne avec les continents terrestres, on peut regarder le fichier initial et les conditions de surface utilisées (albedo, inertie thermique, relief) ;
+
 pp.py RUN/DATAGENERIC/surface_earth.nc -v albedo -t 0
+
 pp.py RUN/DATAGENERIC/surface_earth.nc -v thermal -t 0
+
 pp.py RUN/DATAGENERIC/surface_earth.nc -v zMOL -t 0
 
 tracer l'évolution de la tempature moyenne globale :
+
 pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea
 
 **l'option "-s correctls" permet de corriger l'axe des temps; il faut toujours mettre cette option pour bien utiliser le bon temps et pour éviter le recouvrement à tous les 360°.**
 par exemple:
+
 pp.py resultat.nc -v ALB -x 0 -y 80 -s correctls
+
 pp.py resultat.nc -v ALB -t 1 -s correctls
 
 l'option -B permet de mettre une image en background de la figure
@@ -52,37 +74,53 @@ l'option -B permet de mettre une image en background de la figure
 l'option -P permet de projeter une carte en utilisant un certain type de projection (sphérique, polaire...)
 
 pour tracer les vents avec les côtes, échelle 8 m/s
+
 pp.py resultat.nc -v temp -z 1e5 -t 280 -i u -j v -B coast -P cyl -o map -W 8 --verbose
+
 pp.py resultat.nc -v u -z 2 -t 280 -i u -j v -B coast -P npstere
 
 pour ajouter les continents en fond et sauver dans map.sh
+
 pp.py resultat.nc -v u -z 1e5 -t 280 -i u -j v -B blue -P cyl -H 0.5 --verbose -o map -W 8
 
 échelle de couleur bleu (_r pour reverse)
+
 pp.py resultat.nc -v temp -z 1e5 -t 280 -i u -j v -B coast -P cyl --verbose -o map -W 8 -C RdBu_r
 
 bien tracer l'albédo
+
 pp.py expnum_2014-11-20_08-45-18-01-00/resultat.nc -v ALB -x 0 -y 80 -F "%.2f" --ylabel "Albedo" --ymin 0.2 --ymax 0.8
 
 Changer l'axe des temps :
 Par défaut, l'axe des temps est en Ls (longitude solaire)
+
 - Pour avoir un axe continu de Ls, utiliser l'option -s correctls. Exemple : 
 pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea -s correctls
+
 - Alternative : afficher les resultats avec un axe des temps en jour et non en Ls :
+
 1) taper la commande suivante, qui permet de situer le dossier où se trouve le code planetoplot:
 which pp.py
+
 2) aller dans le dossier /planetoplot/settings/ ouvrir set_ppclass.txt
+
 3) supprimer Ls dans la ligne Times;time …
+
 4) sauver et fermer set_ppclass.txt 
+
 => pp.py affichera les variables en fonction des jours (de la planète considérée)
 
 
 ## 2) Chercher des articles
 
 Google scholar
+
 NADA ADS : http://adsabs.harvard.edu/abstract_service.html
+
 => mettre un chapeau (^) devant le nom d'un auteur pour forcer la recherche en premier auteur : ex :      ^Spiga
+
 => choisir OR ou AND lorsqu'on met des mots clef dans « titre » ou « abstract »
+
 => Plus bas, cocher All refereed articles pour avoir des articles seulement ou All bibliographic sources pour articles et abstracts de conférences.
 
 ## 3) Remarques générales
@@ -91,13 +129,17 @@ Procéder étape par étape avec le modèle. Bien comprendre l'impact sur le cli
 Utiliser les formules et figures du cours. Faire des calculs et estimations a la main pour confronter les résultats du modèle avec la théorie. 
 
 Mettre a jour le code en lançant le script :
+
 ./updatecode.sh
 
 Lancer des petits runs courts de quelques jours pour vérifier que tout va bien, vérifier les pas de temps, le nombre de sorties etc. Si tout est ok,lancer le run complet. 
 
 Dans les fichiers de reglages, attention aux « points »
+
 5.   signifie   5.0   c'est un réel
+
 5.e2  signifie 5.0e2 soit 500.0
+
 5.6. n'est pas un nombre…
 
 Si vous utilisez une planète éloignée de plusieurs unités astronomiques du soleil (apoastre>24 UA), il faut obligatoirement rentrer les valeurs du perihelie et de l'aphélie en millions de km dans reglages_init.txt. De façon générale, on peut toujours les mettre en million de km.
@@ -105,23 +147,37 @@ Si vous utilisez une planète éloignée de plusieurs unités astronomiques du s
 ## 4) Tourner avec les continents 
 
 1) Dans INIT, recopier les options de planet_start.earth.continents dans reglage_init.txt
+
 2) Lancer le run.sh avec une resolution plus fine :
+
 ./run.sh -x 16 -y 16 -z 16
+
 3) Vérifier les continents sont bien là en affichant la carte d'albedo :
 pp.py resultat.nc -v ALB -z 0 -t 0
 
 ## 5) Tourner avec la dynamique et une meilleure résolution 
 
+
 1) Mettre une valeur pour la vitesse de rotation omega dans reglage_init.txt (unité : radians/sec)
+
 2) Dans reglages_run.txt, mettre les options de la dynamique (decommenter les lignes): exemple :
+
 nday = 500         (nb de jour de simulation)
+
 ecritphy = 10     (frequence de sortie : ici, tous les 10 pas de temps dynamiques)
+
 day_step = 240   (pas de temps dynamiques : 240 pas de temps par jour)
+
 diurnal = .true.  (cycle diurne)
+
 iphysiq = 5       (appel à la physique tous les 5 pas de temps dynamiques)
+
 iperiod = 5        (garder ce pas à 5)
+
 => dans cet exemple, on appelle la physique tous les 5 pas de temps dynamiques, soit 240/5=48 fois par jour. On écrit une sortie tous les 10 pas de temps, soit 24 sorties par jour. 
+
 3) lancer run.sh avec option dyn : 
+
 ./run.sh -x 16 -y 16 -z 16 --dyn
 
 ## 6) Lancer à partir de l'état final du run précédent
@@ -134,15 +190,23 @@ Je tape une commande pp.py mais il ne trouve pas le fichier resultat.nc
 Soit je ne suis pas au bon endroit, soit le lien est cassé. Il faut retrouver le resultat.nc
 
 Mon run est fini mais je ne suis pas sûr que tout se soit bien passé…
+
 => regarder les denrières lignes de /RUN/log_gcm. Y a t-il un message d'erreur ? 
 
 Mon run est instable (pression négative obtenue…)
+
 => Cela arrive, notamment lorsqu'on tourne avec la dynamique
+
 => Regarder dans /RUN/log_gcm si il y a des messages d'erreur liés à la dissipation (rechercher dissip)
+
 => Si oui, augmenter ou diminuer (selon l'erreur) les coefficients de dissipation dans /RUN/run.def :
+
 tetagdiv=30000. 
+
 tetagrot = 10000. 
+
 tetatemp = 10000. 
+
 => On peut aussi augmenter le pas de temps dynamique day_step
 
 Mon fichier resultat.nc n'a pas de variable…

@@ -42,6 +42,11 @@ pp.py RUN/DATAGENERIC/surface_earth.nc -v zMOL -t 0
 tracer l'évolution de la tempature moyenne globale :
 pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea
 
+**l'option "-s correctls" permet de corriger l'axe des temps; il faut toujours mettre cette option pour bien utiliser le bon temps et pour éviter le recouvrement à tous les 360°.**
+par exemple:
+pp.py resultat.nc -v ALB -x 0 -y 80 -s correctls
+pp.py resultat.nc -v ALB -t 1 -s correctls
+
 l'option -B permet de mettre une image en background de la figure
 
 l'option -P permet de projeter une carte en utilisant un certain type de projection (sphérique, polaire...)

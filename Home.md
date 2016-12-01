@@ -148,17 +148,17 @@ Utiliser les formules et figures du cours. Faire des calculs et estimations a la
 
 Mettre a jour le code en lançant le script :
 
-./updatecode.sh
+_./updatecode.sh_
 
 Lancer des petits runs courts de quelques jours pour vérifier que tout va bien, vérifier les pas de temps, le nombre de sorties etc. Si tout est ok,lancer le run complet. 
 
 Dans les fichiers de reglages, attention aux « points »
 
-5.   signifie   5.0   c'est un réel
+5.   signifie   5.0  => c'est un réel
 
-5.e2  signifie 5.0e2 soit 500.0
+5.e2  signifie 5.0e2 => soit 500.0
 
-5.6. n'est pas un nombre…
+5.6. n'est pas un nombre… => 5,6,0
 
 Si vous utilisez une planète éloignée de plusieurs unités astronomiques du soleil (apoastre>24 UA), il faut obligatoirement rentrer les valeurs du perihelie et de l'aphélie en millions de km dans reglages_init.txt. De façon générale, on peut toujours les mettre en million de km.
 
@@ -168,67 +168,56 @@ Si vous utilisez une planète éloignée de plusieurs unités astronomiques du s
 
 2) Lancer le run.sh avec une resolution plus fine :
 
-./run.sh -x 16 -y 16 -z 16
+_./run.sh -x 16 -y 16 -z 16_
 
 3) Vérifier les continents sont bien là en affichant la carte d'albedo :
-pp.py resultat.nc -v ALB -z 0 -t 0
+
+_pp.py resultat.nc -v ALB -z 0 -t 0_
 
 ## 5) Tourner avec la dynamique et une meilleure résolution 
-
 
 1) Mettre une valeur pour la vitesse de rotation omega dans reglage_init.txt (unité : radians/sec)
 
 2) Dans reglages_run.txt, mettre les options de la dynamique (decommenter les lignes): exemple :
 
-nday = 500         (nb de jour de simulation)
-
-ecritphy = 10     (frequence de sortie : ici, tous les 10 pas de temps dynamiques)
-
-day_step = 240   (pas de temps dynamiques : 240 pas de temps par jour)
-
-diurnal = .true.  (cycle diurne)
-
-iphysiq = 5       (appel à la physique tous les 5 pas de temps dynamiques)
-
-iperiod = 5        (garder ce pas à 5)
+* nday = 500         (nb de jour de simulation)
+* ecritphy = 10     (frequence de sortie : ici, tous les 10 pas de temps dynamiques)
+* day_step = 240   (pas de temps dynamiques : 240 pas de temps par jour)
+* diurnal = .true.  (cycle diurne)
+* iphysiq = 5       (appel à la physique tous les 5 pas de temps dynamiques)
+* iperiod = 5        (garder ce pas à 5)
 
 => dans cet exemple, on appelle la physique tous les 5 pas de temps dynamiques, soit 240/5=48 fois par jour. On écrit une sortie tous les 10 pas de temps, soit 24 sorties par jour. 
 
 3) lancer run.sh avec option dyn : 
 
-./run.sh -x 16 -y 16 -z 16 --dyn
+_./run.sh -x 16 -y 16 -z 16 --dyn_
 
 ## 6) Lancer à partir de l'état final du run précédent
 
-./run.sh --restart
+_./run.sh --restart_
 
 ## 7) FAQ
 
-Je tape une commande pp.py mais il ne trouve pas le fichier resultat.nc
-Soit je ne suis pas au bon endroit, soit le lien est cassé. Il faut retrouver le resultat.nc
+* Je tape une commande pp.py mais il ne trouve pas le fichier _resultat.nc_
+Soit je ne suis pas au bon endroit, soit le lien est cassé. Vérifier le dossier où on se trouve et retrouver le fichier _resultat.nc_
 
-Mon run est fini mais je ne suis pas sûr que tout se soit bien passé…
-
+* Mon run est fini mais je ne suis pas sûr que tout se soit bien passé…
 => regarder les denrières lignes de /RUN/log_gcm. Y a t-il un message d'erreur ? 
 
-Mon run est instable (pression négative obtenue…)
+* Mon run est instable (pression négative obtenue, températures à l'exterieur des bornes -trop chaudes ou trop froides…)
+=> Vérifier le flux solaire : La planète est elle au bon endroit ? Reçoit elle un flux correct ?
+=> Vérifier l'opacité IR/VIS de l'atmosphère : a-t-on un effet de serre trop fort ? Une opacité de l'atmosphère trop élevée ? Regarder comment évolue les températures de surface. Y a t-il un emballement des températures? 
+=> Si on tourne avec la dynamique, cela peut être un problème de dissipation (assez fréquent)
+* * * Regarder dans /RUN/log_gcm si il y a des messages d'erreur liés à la dissipation (rechercher dissip)
+* * * Si oui, augmenter ou diminuer (selon l'erreur) les coefficients de dissipation dans /RUN/run.def :
+* * * * tetagdiv=30000. 
+* * * * tetagrot = 10000. 
+* * * * tetatemp = 10000. 
+* * * On peut aussi augmenter le pas de temps dynamique day_step dans reglages_run.txt
 
-=> Cela arrive, notamment lorsqu'on tourne avec la dynamique
-
-=> Regarder dans /RUN/log_gcm si il y a des messages d'erreur liés à la dissipation (rechercher dissip)
-
-=> Si oui, augmenter ou diminuer (selon l'erreur) les coefficients de dissipation dans /RUN/run.def :
-
-tetagdiv=30000. 
-
-tetagrot = 10000. 
-
-tetatemp = 10000. 
-
-=> On peut aussi augmenter le pas de temps dynamique day_step
-
-Mon fichier resultat.nc n'a pas de variable…
+* Mon fichier resultat.nc n'a pas de variable…
 Soit le run est trop court pour avoir eu le temps de faire une sortie (vérifier day_step, nday, ecritphy), soit il y a un bug, auquel cas il faut regarder dans /RUN/log_gcm si il y a des messages d'erreurs
 
-Le modèle ne compile pas
-Regarder quelle est l'erreur dans MODELES/LMDZ.COMMON/logcompilegcm.
+* Le modèle ne compile pas
+Regarder quelle est l'erreur dans MODELES/LMDZ.COMMON/logcompilegcm. Bien vérifier les fichiers de réglage, un paramètre peut être mal écrit, typiquement: un point ou un espace au mauvais endroit ou une faute de frappe.

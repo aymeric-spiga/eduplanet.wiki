@@ -166,9 +166,9 @@ _./updatecode.sh_
 
 * Bien comprendre ce que représente reglages_init.txt. C'est un lien (c-a-d un raccourci) vers /INIT/planet_start, lui même un lien vers planet_start.earth (dans INIT/). Conseil : copier planet_start.earth en planet_start.myplanet, modifier planet_start.myplanet à votre guise, puis actualiser le lien:
 
-_ln -sf planet_start myplanet planet_start_
+_ln -sf planet_start.myplanet planet_start_
 
-(crée le lien vers planet_start.myplanet qui s'appelle planet_start)
+(crée le lien vers _planet_start.myplanet_ qui s'appelle _planet_start_)
 
 => Ce faisant, reglages_init.txt va bien pointer vers planet_start soit planet_start.myplanet, et vous sauvegardez ainsi le planet_start.earth initial.
 

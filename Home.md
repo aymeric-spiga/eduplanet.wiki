@@ -172,7 +172,9 @@ _ln -sf planet_start.myplanet planet_start_
 
 => Ce faisant, reglages_init.txt va bien pointer vers planet_start soit planet_start.myplanet, et vous sauvegardez ainsi le planet_start.earth initial.
 
-## 4) Tourner avec les continents 
+## 4) Tourner avec les continents ou supercontinents
+
+**Continents :**
 
 1) Dans INIT, recopier les options de planet_start.earth.continents dans reglage_init.txt
 
@@ -183,6 +185,10 @@ _./run.sh -x 16 -y 16 -z 16_
 3) Vérifier les continents sont bien là en affichant la carte d'albedo :
 
 _pp.py resultat.nc -v ALB -z 0 -t 0_
+
+**Supercontinents :**
+
+Même chose que pour les continents, sauf qu'il faut prendre les options de planet_start.earth.supercontinents et choisir entre quelles latitudes et longitudes max on veut placer un patch continental.
 
 ## 5) Tourner avec la dynamique et une meilleure résolution 
 

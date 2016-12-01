@@ -209,12 +209,12 @@ Soit je ne suis pas au bon endroit, soit le lien est cassé. Vérifier le dossie
 => Vérifier le flux solaire : La planète est elle au bon endroit ? Reçoit elle un flux correct ?
 => Vérifier l'opacité IR/VIS de l'atmosphère : a-t-on un effet de serre trop fort ? Une opacité de l'atmosphère trop élevée ? Regarder comment évolue les températures de surface. Y a t-il un emballement des températures? 
 => Si on tourne avec la dynamique, cela peut être un problème de dissipation (assez fréquent)
-* * * Regarder dans /RUN/log_gcm si il y a des messages d'erreur liés à la dissipation (rechercher dissip)
-* * * Si oui, augmenter ou diminuer (selon l'erreur) les coefficients de dissipation dans /RUN/run.def :
-* * * * tetagdiv=30000. 
-* * * * tetagrot = 10000. 
-* * * * tetatemp = 10000. 
-* * * On peut aussi augmenter le pas de temps dynamique day_step dans reglages_run.txt
+      * * Regarder dans /RUN/log_gcm si il y a des messages d'erreur liés à la dissipation (rechercher dissip)
+      * * Si oui, augmenter ou diminuer (selon l'erreur) les coefficients de dissipation dans /RUN/run.def :
+            tetagdiv=30000. 
+            tetagrot = 10000. 
+            tetatemp = 10000. 
+       * * On peut aussi augmenter le pas de temps dynamique day_step dans reglages_run.txt
 
 * Mon fichier resultat.nc n'a pas de variable…
 Soit le run est trop court pour avoir eu le temps de faire une sortie (vérifier day_step, nday, ecritphy), soit il y a un bug, auquel cas il faut regarder dans /RUN/log_gcm si il y a des messages d'erreurs

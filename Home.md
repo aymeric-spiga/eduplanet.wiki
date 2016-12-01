@@ -141,18 +141,18 @@ NADA ADS : http://adsabs.harvard.edu/abstract_service.html
 
 => Plus bas, cocher All refereed articles pour avoir des articles seulement ou All bibliographic sources pour articles et abstracts de conférences.
 
-## 3) Remarques générales
+## 3) Remarques générales (et importantes)
 
-Procéder étape par étape avec le modèle. Bien comprendre l'impact sur le climat pour chaque changement de paramètre.
+* Procéder étape par étape avec le modèle. Bien comprendre l'impact sur le climat pour chaque changement de paramètre.
 Utiliser les formules et figures du cours. Faire des calculs et estimations a la main pour confronter les résultats du modèle avec la théorie. 
 
-Mettre a jour le code en lançant le script :
+* Mettre a jour le code en lançant le script :
 
 _./updatecode.sh_
 
-Lancer des petits runs courts de quelques jours pour vérifier que tout va bien, vérifier les pas de temps, le nombre de sorties etc. Si tout est ok,lancer le run complet. 
+* Lancer des petits runs courts de quelques jours pour vérifier que tout va bien, vérifier les pas de temps, le nombre de sorties etc. Si tout est ok,lancer le run complet. 
 
-Dans les fichiers de reglages, attention aux « points »
+* Dans les fichiers de reglages, attention aux « points »
 
 5.   signifie   5.0  => c'est un réel
 
@@ -160,7 +160,16 @@ Dans les fichiers de reglages, attention aux « points »
 
 5.6. n'est pas un nombre… => 5,6,0
 
-Si vous utilisez une planète éloignée de plusieurs unités astronomiques du soleil (apoastre>24 UA), il faut obligatoirement rentrer les valeurs du perihelie et de l'aphélie en millions de km dans reglages_init.txt. De façon générale, on peut toujours les mettre en million de km.
+* Si vous utilisez une planète éloignée de plusieurs unités astronomiques du soleil (apoastre>24 UA), il faut obligatoirement rentrer les valeurs du perihelie et de l'aphélie en millions de km dans reglages_init.txt. De façon générale, on peut toujours les mettre en million de km.
+
+* Le script atlas.py (dans TOOLS/) est très utile pour démarrer. On peut le modifier pour changer les axes e température, de flux, etc... pour l'appliquer à une autre planète en particulier ou lorsque les courbes sortent du cadre défini par défaut. 
+
+* Bien comprendre ce que représente reglages_init.txt. C'est un lien (c-a-d un raccourci) vers /INIT/planet_start, lui même un lien vers planet_start.earth (dans INIT/). Conseil : copier planet_start.earth en planet_start.myplanet, modifier planet_start.myplanet à votre guise, puis actualiser le lien:
+
+_ln -sf planet_start.myplanet planet_start_
+(crée le lien vers planet_start.myplanet qui s'appelle planet_start)
+
+=> Ce faisant, reglages_init.txt va bien pointer vers planet_start soit planet_start.myplanet, et vous sauvegardez ainsi le planet_start.earth initial.
 
 ## 4) Tourner avec les continents 
 

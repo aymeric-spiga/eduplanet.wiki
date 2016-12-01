@@ -10,23 +10,23 @@ http://conda.pydata.org/miniconda.html
 Planetoplot est un outil python qui permet de faire des figures à partir d'un fichier netcdf en une seule ligne de commande bash. 
 Pour identifier où se trouve le code (dossier planetoplot/), taper:
 
-which pp.py 
+_which pp.py _
 
-Architecture de la commande:
+**Architecture de la commande:**
 
-pp.py [chemin vers le fichier netcdf] -v [variables] [options...ex : -x 0 -y 0 ...]
+_pp.py [chemin vers le fichier netcdf] -v [variables] [options...ex : -x 0 -y 0 ...]_
 
-Pour voir toutes les options disponibles :
+**Pour voir toutes les options disponibles :**
 
-pp.py -h 
+_pp.py -h _
 
-Pour voir ce que contient le fichier netcdf (variables, longitudes, altitudes, temps...): 
+**Pour voir ce que contient le fichier netcdf** (variables, longitudes, altitudes, temps...): 
 
-pp.py [fichier netcdf]
+_pp.py [fichier netcdf]_
 
-Exemple typique:
+**Exemple typique:**
 
-pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [latitude] -z [altitude]
+_pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [latitude] -z [altitude]_
 
 => Si on veut afficher une carte, alors on ne spécifie ni x, ni y : pp.py -v … -t … -z 
 
@@ -38,78 +38,73 @@ pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [la
 
 => " !! ERROR !! I could not find the following file: " : le fichier netcdf spécifié dans la ligne de commande n'existe pas (mal écrit) ou le chemin n'est pas le bon (vérifier le dossier dans lequel est lancé cette commande).
 
-variables : 
+**Variables : **
 
-ALB : albedo
+* ALB : albedo
+* ps : pression de surface
+* ISR : flux incident à la surface
+* ASR : flux absorbé par la surface
+* OLR : flux re-émis (IR) par la surface
+* tsurf : temparature à la surface
+* temp : temperature atmospherique (3D)
 
-ps : pression de surface
+**Exemples :**
 
-ISR : flux incident à la surface
+_pp.py resultat.nc -v ISR -t 100_        (carte du flux incident au jour 100)
 
-ASR : flux absorbé par la surface
+_pp.py resultat.nc -v temp -z 1e5 -t 100_   (carte de la temperature atmosphérique à 1 bar au jour 100)
 
-OLR : flux re-émis (IR) par la surface
-
-tsurf : temparature à la surface
-
-temp : temperature atmospherique (3D)
-
-Exemples :
-
-pp.py resultat.nc -v ISR -t 100        (carte du flux incident au jour 100)
-
-pp.py resultat.nc -v temp -z 1e5 -t 100   (carte de la temperature atmosphérique à 1 bar au jour 100)
-
-pp.py resultat.nc -v temp -x 0 -t 100     (Coupe des températures atmosphériques à la longitude 0 au jour 100. Graphe altitudes vs latitudes)
+_pp.py resultat.nc -v temp -x 0 -t 100_     (Coupe des températures atmosphériques à la longitude 0 au jour 100. Graphe altitudes vs latitudes)
 
 Si on tourne avec les continents terrestres, on peut regarder le fichier initial et les conditions de surface utilisées (albedo, inertie thermique, relief) ;
 
-pp.py RUN/DATAGENERIC/surface_earth.nc -v albedo -t 0
+_pp.py RUN/DATAGENERIC/surface_earth.nc -v albedo -t 0_
 
-pp.py RUN/DATAGENERIC/surface_earth.nc -v thermal -t 0
+_pp.py RUN/DATAGENERIC/surface_earth.nc -v thermal -t 0_
 
-pp.py RUN/DATAGENERIC/surface_earth.nc -v zMOL -t 0
+_pp.py RUN/DATAGENERIC/surface_earth.nc -v zMOL -t 0_
 
-tracer l'évolution de la tempature moyenne globale :
+**Tracer l'évolution de la tempature moyenne globale :**
 
-pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea
+_pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea_
 
-l'option -B permet de mettre une image en background de la figure. Les images disponibles sont données dans /planetoplot/settings/set_back.txt. Ex : -B mola (pour mettre en arrière plan une image de la topographie martienne)
+l'option -B permet de **mettre une image en background** de la figure. Les images disponibles sont données dans /planetoplot/settings/set_back.txt. Ex : -B mola (pour mettre en arrière plan une image de la topographie martienne)
 
-l'option -P permet de projeter une carte en utilisant un certain type de projection (sphérique, polaire...). Options possibles données dans l'aide en tapant : pp.py -h
+l'option -P permet de **projeter une carte** en utilisant un certain type de projection (sphérique, polaire...). Options possibles données dans l'aide en tapant : pp.py -h
 
-Autres exemples: 
+**Autres exemples: **
 
-pour tracer les vents avec les côtes, échelle 8 m/s
+* Pour tracer les vents avec les côtes, échelle 8 m/s
 
-pp.py resultat.nc -v temp -z 1e5 -t 280 -i u -j v -B coast -P cyl -o map -W 8 --verbose
+_pp.py resultat.nc -v temp -z 1e5 -t 280 -i u -j v -B coast -P cyl -o map -W 8 --verbose_
 
-pp.py resultat.nc -v u -z 2 -t 280 -i u -j v -B coast -P npstere
+_pp.py resultat.nc -v u -z 2 -t 280 -i u -j v -B coast -P npstere_
 
-pour ajouter les continents en fond et sauver dans map.png
+* pour ajouter les continents en fond et sauver dans map.png
 
-pp.py resultat.nc -v u -z 1e5 -t 280 -i u -j v -B blue -P cyl -H 0.5 --verbose -o map -W 8
+_pp.py resultat.nc -v u -z 1e5 -t 280 -i u -j v -B blue -P cyl -H 0.5 --verbose -o map -W 8_
 
-échelle de couleur bleu (_r pour reverse)
+* échelle de couleur bleu (_r pour reverse)
 
-pp.py resultat.nc -v temp -z 1e5 -t 280 -i u -j v -B coast -P cyl --verbose -o map -W 8 -C RdBu_r
+_pp.py resultat.nc -v temp -z 1e5 -t 280 -i u -j v -B coast -P cyl --verbose -o map -W 8 -C RdBu_r_
 
-bien tracer l'albédo
+* bien tracer l'albédo
 
-pp.py expnum_2014-11-20_08-45-18-01-00/resultat.nc -v ALB -x 0 -y 80 -F "%.2f" --ylabel "Albedo" --ymin 0.2 --ymax 0.8
+_pp.py expnum_2014-11-20_08-45-18-01-00/resultat.nc -v ALB -x 0 -y 80 -F "%.2f" --ylabel "Albedo" --ymin 0.2 --ymax 0.8_
 
-Changer l'axe des temps :
+**Changer l'axe des temps :**
 Par défaut, l'axe des temps est en Ls (longitude solaire)
-**l'option "-s correctls" permet d'afficher l'axe des temps en longitude solaire avec des valeurs continues (pas de recouvrement à tous les 360°.)**
-par exemple:
 
-pp.py resultat.nc -v ALB -x 0 -y 80 -s correctls
+* L'option "_-s correctls_" permet d'afficher l'axe des temps en longitude solaire avec des valeurs continues (pas de recouvrement à tous les 360°.)
+Par exemple:
 
-pp.py resultat.nc -v ALB -t 1 -s correctls
+_pp.py resultat.nc -v ALB -x 0 -y 80 -s correctls_
 
-pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea -s correctls
+_pp.py resultat.nc -v ALB -t 1 -s correctls_
 
-- Alternative : afficher les resultats avec un axe des temps en jour et non en Ls :
+_pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea -s correctls_
+
+* Alternative : afficher les resultats avec un axe des temps en jour et non en Ls :
 
 1) taper la commande suivante, qui permet de situer le dossier où se trouve le code planetoplot:
 
@@ -123,7 +118,7 @@ which pp.py
 
 => pp.py affichera les variables en fonction des jours (de la planète considérée)
 
-Faire de belles figures pour un rapport / soutenance:
+**Faire de belles figures pour un rapport / soutenance:**
 
 - Attention aux axes : enregistrer la figure dans une petite fenêtre qui permet de bien voir les axes
 - Mettre des noms aux axes : -X "Temps (s)" -Y "Altitude (km)"

@@ -8,23 +8,35 @@ http://conda.pydata.org/miniconda.html
 ## 1) Planetoplot : tutoriel
 
 Planetoplot est un outil python qui permet de faire des figures à partir d'un fichier netcdf en une seule ligne de commande bash. 
-Voir toutes les options disponibles :
+Pour identifier où se trouve le code (dossier planetoplot/), taper:
+
+which pp.py 
+
+Architecture de la commande:
+
+pp.py [chemin vers le fichier netcdf] -v [variables] [options...ex : -x 0 -y 0 ...]
+
+Pour voir toutes les options disponibles :
 
 pp.py -h 
 
-Voir ce que contient le fichier netcdf (variables, longitudes, altitudes, temps...): 
+Pour voir ce que contient le fichier netcdf (variables, longitudes, altitudes, temps...): 
 
-pp.py resultat
+pp.py [fichier netcdf]
 
-Typiquement :
+Exemple typique:
 
 pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [latitude] -z [altitude]
 
 => Si on veut afficher une carte, alors on ne spécifie ni x, ni y : pp.py -v … -t … -z 
 
-=> Si on veut afficher l'évolution d'une variable au cours du temps : pp.py -v … -x … -y … -z …
+=> Si on veut afficher l'évolution d'une variable au cours du temps, on ne spécifie pas t (on laisse le temps évoluer) : pp.py -v … -x … -y … -z …
 
 => Si la variable est un champs 2D (de surface), pas besoin d'utiliser l'option -z
+
+=> Il faut toujours spécifier un certain nombre de variables pour avoir un graphe 1D ou 2D. Dans le cas contraire, le code affiche le message d'erreur suivant : !! ERROR !! 3D or 4D plots not supported 
+
+=> " !! ERROR !! I could not find the following file: " : le fichier netcdf spécifié dans la ligne de commande n'existe pas (mal écrit) ou le chemin n'est pas le bon (vérifier le dossier dans lequel est lancé cette commande).
 
 variables : 
 
@@ -62,16 +74,11 @@ tracer l'évolution de la tempature moyenne globale :
 
 pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea
 
-**l'option "-s correctls" permet de corriger l'axe des temps; il faut toujours mettre cette option pour bien utiliser le bon temps et pour éviter le recouvrement à tous les 360°.**
-par exemple:
+l'option -B permet de mettre une image en background de la figure. Les images disponibles sont données dans /planetoplot/settings/set_back.txt. Ex : -B mola (pour mettre en arrière plan une image de la topographie martienne)
 
-pp.py resultat.nc -v ALB -x 0 -y 80 -s correctls
+l'option -P permet de projeter une carte en utilisant un certain type de projection (sphérique, polaire...). Options possibles données dans l'aide en tapant : pp.py -h
 
-pp.py resultat.nc -v ALB -t 1 -s correctls
-
-l'option -B permet de mettre une image en background de la figure
-
-l'option -P permet de projeter une carte en utilisant un certain type de projection (sphérique, polaire...)
+Autres exemples: 
 
 pour tracer les vents avec les côtes, échelle 8 m/s
 
@@ -79,7 +86,7 @@ pp.py resultat.nc -v temp -z 1e5 -t 280 -i u -j v -B coast -P cyl -o map -W 8 --
 
 pp.py resultat.nc -v u -z 2 -t 280 -i u -j v -B coast -P npstere
 
-pour ajouter les continents en fond et sauver dans map.sh
+pour ajouter les continents en fond et sauver dans map.png
 
 pp.py resultat.nc -v u -z 1e5 -t 280 -i u -j v -B blue -P cyl -H 0.5 --verbose -o map -W 8
 
@@ -93,13 +100,19 @@ pp.py expnum_2014-11-20_08-45-18-01-00/resultat.nc -v ALB -x 0 -y 80 -F "%.2f" -
 
 Changer l'axe des temps :
 Par défaut, l'axe des temps est en Ls (longitude solaire)
+**l'option "-s correctls" permet d'afficher l'axe des temps en longitude solaire avec des valeurs continues (pas de recouvrement à tous les 360°.)**
+par exemple:
 
-- Pour avoir un axe continu de Ls, utiliser l'option -s correctls. Exemple : 
+pp.py resultat.nc -v ALB -x 0 -y 80 -s correctls
+
+pp.py resultat.nc -v ALB -t 1 -s correctls
+
 pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea -s correctls
 
 - Alternative : afficher les resultats avec un axe des temps en jour et non en Ls :
 
 1) taper la commande suivante, qui permet de situer le dossier où se trouve le code planetoplot:
+
 which pp.py
 
 2) aller dans le dossier /planetoplot/settings/ ouvrir set_ppclass.txt
@@ -110,6 +123,16 @@ which pp.py
 
 => pp.py affichera les variables en fonction des jours (de la planète considérée)
 
+Faire de belles figures pour un rapport / soutenance:
+
+- Attention aux axes : enregistrer la figure dans une petite fenêtre qui permet de bien voir les axes
+- Mettre des noms aux axes : -X "Temps (s)" -Y "Altitude (km)"
+- Superposer des courbes 1D (option -S) : pp.py fichier1.nc fichier2.nc fichier3.nc -v ps -x 0 -y 0 -S
+- Mettre des légendes pour des graphes 1D : -E "simu albedo 0.7" -E "simu albedo 0.6" -E "simu albedo 0.5" 
+- Garder le même axe X ou Y : --xmin 0 --xmax 100 --ymin 0 --ymax 100
+- Garder la même echelle pour la colorbar (-N min -M max) : -N 0 -M 100
+- Augmenter la résolution de la colorbar (ex: 50 niveaux de couleur) : -D 50   
+- Plein d'autres options dans l'aide : pp.py -h
 
 ## 2) Chercher des articles
 

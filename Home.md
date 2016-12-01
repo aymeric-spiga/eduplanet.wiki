@@ -10,7 +10,7 @@ http://conda.pydata.org/miniconda.html
 Planetoplot est un outil python qui permet de faire des figures à partir d'un fichier netcdf en une seule ligne de commande bash. 
 Pour identifier où se trouve le code (dossier planetoplot/), taper:
 
-_which pp.py _
+_which pp.py_
 
 **Architecture de la commande:**
 
@@ -18,7 +18,7 @@ _pp.py [chemin vers le fichier netcdf] -v [variables] [options...ex : -x 0 -y 0 
 
 **Pour voir toutes les options disponibles :**
 
-_pp.py -h _
+_pp.py -h_
 
 **Pour voir ce que contient le fichier netcdf** (variables, longitudes, altitudes, temps...): 
 
@@ -38,7 +38,7 @@ _pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [l
 
 => " !! ERROR !! I could not find the following file: " : le fichier netcdf spécifié dans la ligne de commande n'existe pas (mal écrit) ou le chemin n'est pas le bon (vérifier le dossier dans lequel est lancé cette commande).
 
-**Variables : **
+**Variables :**
 
 * ALB : albedo
 * ps : pression de surface
@@ -72,7 +72,7 @@ l'option -B permet de **mettre une image en background** de la figure. Les image
 
 l'option -P permet de **projeter une carte** en utilisant un certain type de projection (sphérique, polaire...). Options possibles données dans l'aide en tapant : pp.py -h
 
-**Autres exemples: **
+**Autres exemples:**
 
 * Pour tracer les vents avec les côtes, échelle 8 m/s
 

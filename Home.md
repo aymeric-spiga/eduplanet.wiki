@@ -154,11 +154,11 @@ _./updatecode.sh_
 
 * Dans les fichiers de reglages, attention aux « points »
 
-5.   signifie   5.0  => c'est un réel
+-> 5.   signifie   5.0  => c'est un réel
 
-5.e2  signifie 5.0e2 => soit 500.0
+-> 5.e2  signifie 5.0e2 => soit 500.0
 
-5.6. n'est pas un nombre… => 5,6,0
+-> 5.6. n'est pas un nombre… => 5,6,0
 
 * Si vous utilisez une planète éloignée de plusieurs unités astronomiques du soleil (apoastre>24 UA), il faut obligatoirement rentrer les valeurs du perihelie et de l'aphélie en millions de km dans reglages_init.txt. De façon générale, on peut toujours les mettre en million de km.
 
@@ -213,7 +213,19 @@ _./run.sh -x 16 -y 16 -z 16 --dyn_
 
 _./run.sh --restart_
 
-## 7) FAQ
+## 7) Simuler le climat d'une exoplanète
+
+Les exoplanètes ont parfois des orbites verrouillées, ou bien sont en résonance avec leur étoile. Pour simuler ces orbites avec eduplanet, activer ces paramètres dans reglages_run.txt:
+
+* diurnal   = .false.
+* tlocked   = .true.
+* nres      = 1.
+
+Le paramètre "nres" est la résonance de l'orbite, c'est-à-dire le rapport de la période orbitale sur la période de rotation de la planète T_orbite / T_rotation.
+
+
+
+## 8) FAQ
 
 * Je tape une commande pp.py mais il ne trouve pas le fichier _resultat.nc_
 Soit je ne suis pas au bon endroit, soit le lien est cassé. Vérifier le dossier où on se trouve et retrouver le fichier _resultat.nc_

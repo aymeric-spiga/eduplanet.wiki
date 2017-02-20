@@ -64,9 +64,9 @@ _pp.py RUN/DATAGENERIC/surface_earth.nc -v thermal -t 0_
 
 _pp.py RUN/DATAGENERIC/surface_earth.nc -v zMOL -t 0_
 
-**Tracer l'évolution de la tempature moyenne globale :**
+**Tracer l'évolution de la température moyenne globale :**
 
-_pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea_
+_pp.py resultat.nc -v tsurf -x -180,179 -y -90,90 -u meanarea -s correctls_
 
 l'option -B permet de **mettre une image en background** de la figure. Les images disponibles sont données dans /planetoplot/settings/set_back.txt. Ex : -B mola (pour mettre en arrière plan une image de la topographie martienne)
 

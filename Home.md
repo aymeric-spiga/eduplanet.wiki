@@ -52,6 +52,8 @@ _pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [l
 
 _pp.py resultat.nc -v ISR -t 100_        (carte du flux incident au jour 100)
 
+_pp.py resultat.nc -v ISR -v ASR -x 0 -y 0 -S -s correctls_   (superpose ISR et ASR à l'équateur sur une même figure)
+
 _pp.py resultat.nc -v temp -z 1e5 -t 100_   (carte de la temperature atmosphérique à 1 bar au jour 100)
 
 _pp.py resultat.nc -v temp -x 0 -t 100_     (Coupe des températures atmosphériques à la longitude 0 au jour 100. Graphe altitudes vs latitudes)

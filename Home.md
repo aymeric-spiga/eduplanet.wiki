@@ -42,11 +42,11 @@ _pp.py [fichier netcdf] -v [variable à afficher] -t [time] -x [longitude] -y [l
 
 * ALB : albedo
 * ps : pression de surface
-* ISR : flux incident à la surface
+* ISR : flux incident au sommet de l'atmosphère
 * ASR : flux absorbé par la surface
-* OLR : flux re-émis (IR) par la surface
-* tsurf : temparature à la surface
-* temp : temperature atmospherique (3D)
+* OLR : flux émis dans l'IR par la surface
+* tsurf : température de la surface
+* temp : température atmosphérique (3D)
 
 **Exemples :**
 

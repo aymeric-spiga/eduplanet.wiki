@@ -220,9 +220,19 @@ _./run.sh --restart_
 Pour changer la longitude solaire du périhélie Lp, régler le paramètre peri_day de reglages_init.txt.
 Pour le calculer, utiliser le programme TOOLS/peri_day.py:
 * éditer les paramètres dans le programme TOOLS/peri_day.py (en l'ouvrant avec un éditeur de texte)
-* lancer le programme avec la commande python TOOLS/peri_day.py
+* lancer le programme avec la commande `python TOOLS/peri_day.py`
 
-## 8) Simuler le climat d'une exoplanète
+## 8) Appliquer un plug-in
+
+Utiliser la commande patch; par exemple pour ajouter la rétroaction de l'albédo de la glace, taper la commande:
+
+`patch MODELES/LMDZ.GENERIC/libf/phystd/physiq.F90 < PLUG-INS/icealbedo.patch`
+
+si vous voulez revenir à la version originale du fichier, taper simplement:
+
+`svn revert MODELES/LMDZ.GENERIC/libf/phystd/physiq.F90`
+
+## 9) Simuler le climat d'une exoplanète
 
 Les exoplanètes ont parfois des orbites verrouillées, ou bien sont en résonance avec leur étoile. Pour simuler ces orbites avec eduplanet, activer ces paramètres dans reglages_run.txt:
 
@@ -232,7 +242,7 @@ Les exoplanètes ont parfois des orbites verrouillées, ou bien sont en résonan
 
 Le paramètre "nres" est la résonance de l'orbite, c'est-à-dire le rapport de la période orbitale sur la période de rotation de la planète T_orbite / T_rotation.
 
-## 9) FAQ
+## 10) FAQ
 
 * Je tape une commande pp.py mais il ne trouve pas le fichier _resultat.nc_
 Soit je ne suis pas au bon endroit, soit le lien est cassé. Vérifier le dossier où on se trouve et retrouver le fichier _resultat.nc_

@@ -218,7 +218,7 @@ _./run.sh --restart_
 ## 7) Paramètres orbitaux
 
 Pour changer la longitude solaire du périhélie Lp, régler le paramètre peri_day de reglages_init.txt.
-Utiliser pour cela le programme TOOLS/peri_day.py:
+Pour le calculer, utiliser le programme TOOLS/peri_day.py:
 * éditer les paramètres dans le programme TOOLS/peri_day.py (en l'ouvrant avec un éditeur de texte)
 * lancer le programme avec la commande python TOOLS/peri_day.py
 
